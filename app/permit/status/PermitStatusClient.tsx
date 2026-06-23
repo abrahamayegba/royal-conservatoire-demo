@@ -474,7 +474,7 @@ function PermitHeader() {
       </div>
       <div>
         <p className="text-white font-semibold text-sm leading-none">
-          Royal Conservatoire of Scotland
+          Casa Moda
         </p>
         <p className="text-white/60 text-xs mt-0.5">
           Permit to Work — Status Checker

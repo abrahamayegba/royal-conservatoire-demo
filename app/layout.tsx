@@ -7,8 +7,8 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
 export const metadata: Metadata = {
-  title: 'Royal Conservatoire of Scotland — Asset Management Portal',
-  description: 'Centralised asset management, testing and compliance portal for the Royal Conservatoire of Scotland.',
+  title: 'Casa Moda — Asset Management Portal',
+  description: 'Centralised asset management, testing and compliance portal for Casa Moda.',
   generator: 'v0.app',
 }
 

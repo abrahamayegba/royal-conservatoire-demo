@@ -406,7 +406,7 @@ export default function PermitClosePage() {
           </form>
 
           <p className="text-center text-xs text-muted-foreground pb-4">
-            RCS Asset Compliance Portal
+            Casa Moda Asset Compliance Portal
           </p>
         </div>
       </main>
@@ -444,7 +444,7 @@ function PermitHeader() {
         <Flame className="w-4 h-4 text-white" />
       </div>
       <div>
-        <p className="text-white font-semibold text-sm leading-none">Royal Conservatoire of Scotland</p>
+        <p className="text-white font-semibold text-sm leading-none">Casa Moda</p>
         <p className="text-white/60 text-xs mt-0.5">Permit to Work — Job Completion</p>
       </div>
     </header>

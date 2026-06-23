@@ -207,7 +207,7 @@ export function PermitPreviewModal({ permit, site, open, onClose }: PermitPrevie
               >
                 <div>
                   <h1 className="text-white font-bold text-base leading-none">PERMIT TO WORK</h1>
-                  <p className="text-white/70 text-xs mt-1">Royal Conservatoire of Scotland — Estates</p>
+                  <p className="text-white/70 text-xs mt-1">Casa Moda — Estates</p>
                 </div>
                 <div className="text-right">
                   <p className="text-white font-mono font-bold text-sm tracking-widest">{ref}</p>
@@ -396,7 +396,7 @@ export function PermitPreviewModal({ permit, site, open, onClose }: PermitPrevie
                       {permit.status === "approved" && permit.reviewedBy ? (
                         <>
                           <p className="text-sm font-semibold text-foreground">{permit.reviewedBy}</p>
-                          <p className="text-xs text-muted-foreground">RCS Estates</p>
+                          <p className="text-xs text-muted-foreground">Casa Moda Estates</p>
                           {permit.reviewedAt && (
                             <p className="text-xs text-muted-foreground">
                               Date: {format(parseISO(permit.reviewedAt), "dd/MM/yyyy")}

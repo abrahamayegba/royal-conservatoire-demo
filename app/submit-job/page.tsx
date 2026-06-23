@@ -87,7 +87,7 @@ export default function SubmitJobPage() {
         </div>
         <div>
           <p className="text-white font-semibold text-sm leading-none">
-            Royal Conservatoire of Scotland
+            Casa Moda
           </p>
           <p className="text-white/60 text-xs mt-0.5">
             Facilities Maintenance Portal
@@ -164,7 +164,7 @@ export default function SubmitJobPage() {
                           id="contactEmail"
                           type="email"
                           className="pl-8"
-                          placeholder="you@rcs.ac.uk"
+                          placeholder="you@casamoda.com"
                           value={contactEmail}
                           onChange={(e) => setContactEmail(e.target.value)}
                         />
@@ -277,7 +277,7 @@ export default function SubmitJobPage() {
             </div>
 
             <p className="text-center text-xs text-muted-foreground mt-4">
-              Royal Conservatoire of Scotland — Estates Portal &nbsp;&middot;&nbsp;
+              Casa Moda — Estates Portal &nbsp;&middot;&nbsp;
               Managed by{" "}
               <a
                 href="https://www.ignite-consultancy.co.uk"

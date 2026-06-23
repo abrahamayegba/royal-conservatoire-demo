@@ -7,7 +7,6 @@ import {
   getAssetTests,
   getNotifications,
   getReactiveJobs,
-  getPermits,
 } from "@/lib/store";
 import type {
   Site,
@@ -15,7 +14,6 @@ import type {
   AssetTest,
   Notification,
   ReactiveJob,
-  Permit,
 } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -32,9 +30,6 @@ import {
   ChevronRight,
   Zap,
   HelpCircle,
-  FileText,
-  ClipboardCheck,
-  CircleDashed,
 } from "lucide-react";
 import Link from "next/link";
 import {
@@ -69,7 +64,6 @@ export default function DashboardPage() {
   const [tests, setTests] = useState<AssetTest[]>([]);
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [reactiveJobs, setReactiveJobs] = useState<ReactiveJob[]>([]);
-  const [permits, setPermits] = useState<Permit[]>([]);
 
   useEffect(() => {
     setSites(getSites());
@@ -77,7 +71,6 @@ export default function DashboardPage() {
     setTests(getAssetTests());
     setNotifications(getNotifications());
     setReactiveJobs(getReactiveJobs());
-    setPermits(getPermits());
   }, []);
 
   const activeSites = sites.filter((s) => s.status === "active").length;
@@ -112,18 +105,6 @@ export default function DashboardPage() {
   const unreadNotifications = notifications.filter((n) => !n.read).length;
   const openJobs = reactiveJobs.filter((j) => j.status === "open").length;
   const portalJobs = reactiveJobs.filter((j) => j.source === "portal").length;
-
-  // Permits derived state
-  const pendingPermits = permits.filter((p) => p.status === "pending");
-  const approvedPermits = permits.filter((p) => p.status === "approved");
-  const recentPermits = permits.slice(0, 5);
-
-  // Live/active permits for today
-  const todayStr = new Date().toISOString().split("T")[0];
-  const livePermitsToday = permits.filter((p) => {
-    if (p.status !== "approved") return false;
-    return p.plannedStartDate <= todayStr && p.plannedEndDate >= todayStr;
-  });
 
   // Combo bar chart: pass / fail / no-test per site (active sites only)
   const siteChartData = sites
@@ -178,7 +159,7 @@ export default function DashboardPage() {
           Good {getTimeOfDay()}, {user?.name.split(" ")[0]}
         </h2>
         <p className="text-muted-foreground text-sm mt-1">
-          Here&apos;s an overview of the RCS asset compliance
+          Here&apos;s an overview of the Casa Moda asset compliance
           status.
         </p>
       </div>
@@ -417,81 +398,6 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
       )}
-
-      {/* Live Permits Today */}
-      <Card>
-        <CardHeader className="pb-2 flex flex-row items-center justify-between">
-          <CardTitle className="text-sm font-semibold flex items-center gap-2">
-            <FileText className="w-4 h-4 text-[var(--brand-purple)]" />
-            Active Permits on Site Today
-            {livePermitsToday.length > 0 && (
-              <Badge className="bg-green-600 text-white border-0 text-[10px] px-1.5">
-                {livePermitsToday.length} live
-              </Badge>
-            )}
-            {pendingPermits.length > 0 && (
-              <Badge className="bg-amber-500 text-white border-0 text-[10px] px-1.5">
-                {pendingPermits.length} pending
-              </Badge>
-            )}
-          </CardTitle>
-          <Link href="/permits">
-            <Button
-              variant="ghost"
-              size="sm"
-              className="text-xs h-7 px-2 text-[var(--brand-purple)]"
-            >
-              Manage <ChevronRight className="w-3 h-3 ml-1" />
-            </Button>
-          </Link>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-2">
-          {livePermitsToday.length === 0 ? (
-            <div className="flex items-center gap-2.5 py-3 px-3 rounded-lg bg-muted/30 border border-border/60">
-              <ClipboardCheck className="w-4 h-4 text-muted-foreground/50 shrink-0" />
-              <div>
-                <p className="text-xs font-medium text-muted-foreground">No active permits on site today</p>
-                {pendingPermits.length > 0 && (
-                  <p className="text-[10px] text-muted-foreground/70 mt-0.5">
-                    {pendingPermits.length} permit{pendingPermits.length !== 1 ? "s" : ""} awaiting approval
-                  </p>
-                )}
-              </div>
-            </div>
-          ) : (
-            livePermitsToday.map((permit) => {
-              const site = sites.find((s) => s.id === permit.siteId);
-              return (
-                <Link href="/permits" key={permit.id}>
-                  <div className="flex items-center gap-3 px-3 py-2 rounded-lg border border-green-200/60 bg-green-50/40 hover:bg-green-50 transition-colors">
-                    <span className="w-2 h-2 rounded-full bg-green-500 shrink-0 animate-pulse" />
-                    <div className="flex-1 min-w-0">
-                      <p className="text-xs font-medium truncate text-foreground">{permit.contractorCompany}</p>
-                      <p className="text-[10px] text-muted-foreground">
-                        {site?.name} &middot; {permit.locationOnSite}
-                      </p>
-                    </div>
-                    <span className="text-[10px] border border-green-200 px-1.5 py-0.5 rounded font-medium shrink-0 bg-green-50 text-green-700">
-                      Active
-                    </span>
-                  </div>
-                </Link>
-              );
-            })
-          )}
-          {pendingPermits.length > 0 && livePermitsToday.length > 0 && (
-            <Link href="/permits">
-              <div className="flex items-center gap-3 px-3 py-2 rounded-lg border border-amber-200/60 bg-amber-50/40 hover:bg-amber-50 transition-colors mt-1">
-                <CircleDashed className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                <p className="text-xs text-amber-700 flex-1">
-                  {pendingPermits.length} permit{pendingPermits.length !== 1 ? "s" : ""} awaiting approval
-                </p>
-                <ChevronRight className="w-3.5 h-3.5 text-amber-400" />
-              </div>
-            </Link>
-          )}
-        </CardContent>
-      </Card>
 
       {/* Bottom row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">

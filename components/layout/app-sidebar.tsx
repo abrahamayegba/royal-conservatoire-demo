@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useAuth } from "@/contexts/auth-context";
-import { getNotifications, getPermits } from "@/lib/store";
+import { getNotifications } from "@/lib/store";
 import { useEffect, useState } from "react";
 import {
   LayoutDashboard,
@@ -65,7 +65,6 @@ const JOBS_SUB_NAV: NavItem[] = [
 ];
 
 const BOTTOM_NAV: NavItem[] = [
-  { label: "Permits to Work", href: "/permits", icon: ShieldCheck },
   { label: "Reports", href: "/reports", icon: BarChart3 },
   { label: "Notifications", href: "/notifications", icon: Bell },
 ];
@@ -128,7 +127,6 @@ export function AppSidebar({ currentPath }: AppSidebarProps) {
   const { user, logout } = useAuth();
   const router = useRouter();
   const [unreadCount, setUnreadCount] = useState(0);
-  const [pendingPermits, setPendingPermits] = useState(0);
   const [assetsOpen, setAssetsOpen] = useState(
     currentPath.startsWith("/asset-types") ||
     currentPath.startsWith("/assets") ||
@@ -143,8 +141,6 @@ export function AppSidebar({ currentPath }: AppSidebarProps) {
   useEffect(() => {
     const notifications = getNotifications();
     setUnreadCount(notifications.filter((n) => !n.read).length);
-    const permits = getPermits();
-    setPendingPermits(permits.filter((p) => p.status === "pending").length);
   }, [currentPath]);
 
   // Auto-expand when navigating to an asset sub-route
@@ -202,8 +198,8 @@ export function AppSidebar({ currentPath }: AppSidebarProps) {
         {/* Logo — white background so the SVG's own navy/yellow/white renders correctly */}
         <div className="flex items-center justify-center px-4 py-4 bg-white border-b border-border">
           <Image
-            src="/rcs-logo.svg"
-            alt="Royal Conservatoire of Scotland"
+            src="/casa-moda-logo.svg"
+            alt="Casa Moda"
             width={220}
             height={60}
             className="h-10 w-auto"
@@ -301,11 +297,7 @@ export function AppSidebar({ currentPath }: AppSidebarProps) {
               item={item}
               currentPath={currentPath}
               unreadCount={
-                item.href === "/notifications"
-                  ? unreadCount
-                  : item.href === "/permits"
-                  ? pendingPermits
-                  : undefined
+                item.href === "/notifications" ? unreadCount : undefined
               }
             />
           ))}

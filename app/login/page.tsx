@@ -54,8 +54,8 @@ export default function LoginPage() {
         {/* Logo / Branding */}
         <div className="flex flex-col items-center gap-3">
           <Image
-            src="/rcs-logo.svg"
-            alt="Royal Conservatoire of Scotland"
+            src="/casa-moda-logo.svg"
+            alt="Casa Moda"
             width={280}
             height={80}
             className="h-14 w-auto"
@@ -91,7 +91,7 @@ export default function LoginPage() {
                 <Input
                   id="email"
                   type="email"
-                  placeholder="you@rcs.ac.uk"
+                  placeholder="you@casamoda.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -159,11 +159,11 @@ export default function LoginPage() {
                     type="button"
                     className="text-[var(--brand-gold)] hover:underline font-mono"
                     onClick={() => {
-                      setEmail("c.mcgeever@rcs.ac.uk");
+                      setEmail("c.mcgeever@casamoda.com");
                       setPassword("SecurePass123!");
                     }}
                   >
-                    c.mcgeever@rcs.ac.uk
+                    c.mcgeever@casamoda.com
                   </button>
                 </div>
               </div>
@@ -172,7 +172,7 @@ export default function LoginPage() {
         </Card>
 
         <p className="text-xs text-muted-foreground text-center">
-          Royal Conservatoire of Scotland &copy; {new Date().getFullYear()}. All rights reserved.
+          Casa Moda &copy; {new Date().getFullYear()}. All rights reserved.
         </p>
       </div>
     </div>

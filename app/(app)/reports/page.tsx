@@ -205,7 +205,7 @@ export default function ReportsPage() {
             Reports & Analytics
           </h2>
           <p className="text-sm text-muted-foreground">
-            Asset test compliance overview for Royal Conservatoire of Scotland
+            Asset test compliance overview for Casa Moda
           </p>
         </div>
         {/* Metabase BI button */}

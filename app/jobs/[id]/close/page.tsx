@@ -183,7 +183,7 @@ export default function CloseJobPage() {
             <div className="w-8 h-8 rounded-lg bg-[var(--brand-purple)] flex items-center justify-center">
               <Zap className="w-4 h-4 text-white" />
             </div>
-            <span className="font-bold text-foreground text-sm">RCS — Maintenance Portal</span>
+            <span className="font-bold text-foreground text-sm">Casa Moda — Maintenance Portal</span>
           </div>
         </div>
 
@@ -307,7 +307,7 @@ export default function CloseJobPage() {
         </div>
 
         <p className="text-center text-xs text-muted-foreground pb-4">
-          RCS Asset Compliance Portal — For internal use only
+          Casa Moda Asset Compliance Portal — For internal use only
         </p>
       </div>
     </div>

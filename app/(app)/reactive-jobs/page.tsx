@@ -623,7 +623,7 @@ export default function ReactiveJobsPage() {
         }}
       />
 
-      {/* ── Edit dialog ── */}
+      {/* ── Edit dialog ���─ */}
       {editJob && (
         <ReactiveJobFormDialog
           open={!!editJob}
@@ -1001,7 +1001,7 @@ function JobDetailDialog({
               )}
             </Button>
             <a
-              href={`mailto:${job.contactEmail ?? ""}?subject=Action Required: ${encodeURIComponent(job.title)}&body=${encodeURIComponent(`Hi,\n\nPlease use the following link to close reactive job "${job.title}" at ${job.assignedTo ?? "your site"}:\n\n${jobLink}\n\nYou can upload your job card and notes via the link above.\n\nThank you,\nRoyal Conservatoire of Scotland`)}`}
+              href={`mailto:${job.contactEmail ?? ""}?subject=Action Required: ${encodeURIComponent(job.title)}&body=${encodeURIComponent(`Hi,\n\nPlease use the following link to close reactive job "${job.title}" at ${job.assignedTo ?? "your site"}:\n\n${jobLink}\n\nYou can upload your job card and notes via the link above.\n\nThank you,\nCasa Moda`)}`}
             >
               <Button
                 variant="outline"
