@@ -351,6 +351,18 @@ export interface Permit {
   worksCompletedRecordId?: string; // links to the auto-created WorksCompleted record
 }
 
+// ─── Site Compliance ──────────────────────────────────────────────────────────
+export type SiteComplianceLevel = "compliant" | "warning" | "non-compliant" | "no-data";
+
+export interface SiteComplianceStatus {
+  siteId: string;
+  level: SiteComplianceLevel;
+  totalAssets: number;
+  failingAssets: number;   // assets with lastTestResult === "fail"
+  overdueAssets: number;   // assets with nextTestDue in the past (and not currently passing)
+  pendingAssets: number;   // assets with lastTestResult === "pending" or no test yet
+}
+
 // ─── Notifications ────────────────────────────────────────────────────────────
 export type NotificationType =
   | "test_due"

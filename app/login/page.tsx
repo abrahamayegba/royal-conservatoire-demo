@@ -91,7 +91,7 @@ export default function LoginPage() {
                 <Input
                   id="email"
                   type="email"
-                  placeholder="you@casamoda.com"
+                  placeholder="you@casa.moda"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -154,16 +154,16 @@ export default function LoginPage() {
               </div>
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-muted-foreground">Chris McGeever (Estates Manager):</span>
+                  <span className="text-muted-foreground">Isobel Ridsdale (Admin):</span>
                   <button
                     type="button"
                     className="text-[var(--brand-gold)] hover:underline font-mono"
                     onClick={() => {
-                      setEmail("c.mcgeever@casamoda.com");
+                      setEmail("isobel@casa.moda");
                       setPassword("SecurePass123!");
                     }}
                   >
-                    c.mcgeever@casamoda.com
+                    isobel@casa.moda
                   </button>
                 </div>
               </div>

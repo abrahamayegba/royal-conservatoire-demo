@@ -7,8 +7,9 @@ import {
   deleteSite,
   getAssetInstances,
   generateId,
+  getSiteComplianceStatus,
 } from "@/lib/store";
-import type { Site, SiteContact } from "@/lib/types";
+import type { Site, SiteContact, SiteComplianceStatus } from "@/lib/types";
 import { useAuth } from "@/contexts/auth-context";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -57,9 +58,47 @@ import {
   FileText,
   Paperclip,
   ExternalLink,
+  ShieldCheck,
+  ShieldAlert,
+  ShieldX,
+  AlertTriangle,
+  CircleDashed,
 } from "lucide-react";
 
 type SyncStep = { label: string; done: boolean; active: boolean };
+
+function ComplianceBadge({ status }: { status: SiteComplianceStatus }) {
+  if (status.level === "no-data") {
+    return (
+      <Badge variant="outline" className="border-gray-200 text-gray-400 bg-gray-50 text-[10px] flex items-center gap-1">
+        <CircleDashed className="w-2.5 h-2.5" /> No data
+      </Badge>
+    );
+  }
+  if (status.level === "compliant") {
+    return (
+      <Badge variant="outline" className="border-green-200 text-green-700 bg-green-50 text-[10px] flex items-center gap-1">
+        <ShieldCheck className="w-2.5 h-2.5" /> Compliant
+      </Badge>
+    );
+  }
+  if (status.level === "warning") {
+    const issues = [];
+    if (status.overdueAssets > 0) issues.push(`${status.overdueAssets} overdue`);
+    if (status.pendingAssets > 0) issues.push(`${status.pendingAssets} untested`);
+    return (
+      <Badge variant="outline" className="border-amber-200 text-amber-700 bg-amber-50 text-[10px] flex items-center gap-1">
+        <AlertTriangle className="w-2.5 h-2.5" /> {issues.join(", ") || "Warning"}
+      </Badge>
+    );
+  }
+  // non-compliant
+  return (
+    <Badge variant="outline" className="border-red-200 text-red-700 bg-red-50 text-[10px] flex items-center gap-1">
+      <ShieldX className="w-2.5 h-2.5" /> {status.failingAssets} failing
+    </Badge>
+  );
+}
 
 export default function SitesPage() {
   const { user } = useAuth();
@@ -68,6 +107,7 @@ export default function SitesPage() {
   const [instances, setInstances] = useState<
     ReturnType<typeof getAssetInstances>
   >([]);
+  const [complianceMap, setComplianceMap] = useState<Record<string, SiteComplianceStatus>>({});
   const [search, setSearch] = useState("");
   const [regionFilter, setRegionFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -82,13 +122,25 @@ export default function SitesPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    setSites(getSites());
+    const loadedSites = getSites();
+    setSites(loadedSites);
     setInstances(getAssetInstances());
+    const map: Record<string, SiteComplianceStatus> = {};
+    for (const s of loadedSites) {
+      map[s.id] = getSiteComplianceStatus(s.id);
+    }
+    setComplianceMap(map);
   }, []);
 
   function refresh() {
-    setSites(getSites());
+    const loadedSites = getSites();
+    setSites(loadedSites);
     setInstances(getAssetInstances());
+    const map: Record<string, SiteComplianceStatus> = {};
+    for (const s of loadedSites) {
+      map[s.id] = getSiteComplianceStatus(s.id);
+    }
+    setComplianceMap(map);
   }
 
   const regions = [...new Set(sites.map((s) => s.region))].sort();
@@ -210,16 +262,17 @@ export default function SitesPage() {
           const siteAssets = instances.filter(
             (i) => i.siteId === site.id,
           ).length;
+          const compliance = complianceMap[site.id];
           return (
             <Card
               key={site.id}
-              className="hover:shadow-md transition-shadow cursor-pointer"
+              className={`hover:shadow-md transition-shadow cursor-pointer ${compliance?.level === "non-compliant" ? "border-red-200" : compliance?.level === "warning" ? "border-amber-200" : ""}`}
               onClick={() => setSelectedSite(site)}
             >
               <CardContent className="p-4 flex flex-col gap-3">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-1">
+                    <div className="flex items-center gap-1.5 flex-wrap mb-1">
                       <Badge
                         variant="outline"
                         className={
@@ -238,6 +291,7 @@ export default function SitesPage() {
                           SIMPRO
                         </Badge>
                       )}
+                      {compliance && <ComplianceBadge status={compliance} />}
                     </div>
                     <h3 className="font-semibold text-sm leading-tight">
                       {site.name}
@@ -316,11 +370,25 @@ export default function SitesPage() {
                 </div>
 
                 <div className="flex items-center justify-between pt-1 border-t border-border/50">
-                  <div className="flex items-center gap-1.5 text-xs">
-                    <Package className="w-3 h-3 text-muted-foreground" />
-                    <span className="text-muted-foreground">
-                      {siteAssets} asset{siteAssets !== 1 ? "s" : ""}
-                    </span>
+                  <div className="flex items-center gap-3 text-xs">
+                    <div className="flex items-center gap-1.5">
+                      <Package className="w-3 h-3 text-muted-foreground" />
+                      <span className="text-muted-foreground">
+                        {siteAssets} asset{siteAssets !== 1 ? "s" : ""}
+                      </span>
+                    </div>
+                    {compliance && compliance.failingAssets > 0 && (
+                      <div className="flex items-center gap-1 text-red-600">
+                        <ShieldX className="w-3 h-3" />
+                        <span>{compliance.failingAssets} fail{compliance.failingAssets !== 1 ? "s" : ""}</span>
+                      </div>
+                    )}
+                    {compliance && compliance.failingAssets === 0 && compliance.overdueAssets > 0 && (
+                      <div className="flex items-center gap-1 text-amber-600">
+                        <AlertTriangle className="w-3 h-3" />
+                        <span>{compliance.overdueAssets} overdue</span>
+                      </div>
+                    )}
                   </div>
                   <span className="text-[10px] text-muted-foreground">
                     {site.region}
@@ -349,6 +417,56 @@ export default function SitesPage() {
           </DialogHeader>
           {selectedSite && (
             <div className="flex flex-col gap-5 text-sm">
+              {/* Compliance status */}
+              {(() => {
+                const cs = complianceMap[selectedSite.id];
+                if (!cs || cs.level === "no-data") return null;
+                const isNonCompliant = cs.level === "non-compliant";
+                const isWarning = cs.level === "warning";
+                const bgClass = isNonCompliant
+                  ? "bg-red-50 border-red-200"
+                  : isWarning
+                  ? "bg-amber-50 border-amber-200"
+                  : "bg-green-50 border-green-200";
+                const textClass = isNonCompliant
+                  ? "text-red-800"
+                  : isWarning
+                  ? "text-amber-800"
+                  : "text-green-800";
+                const Icon = isNonCompliant ? ShieldX : isWarning ? ShieldAlert : ShieldCheck;
+                return (
+                  <div className={`flex flex-col gap-2 rounded-lg border p-3 ${bgClass}`}>
+                    <div className="flex items-center gap-2">
+                      <Icon className={`w-4 h-4 shrink-0 ${textClass}`} />
+                      <p className={`font-semibold text-sm ${textClass}`}>
+                        {isNonCompliant ? "Non-Compliant" : isWarning ? "Compliance Warning" : "Fully Compliant"}
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2 text-xs">
+                      <div className="flex flex-col items-center gap-0.5 rounded-md bg-white/60 py-1.5 px-2">
+                        <span className="font-bold text-base text-foreground">{cs.totalAssets}</span>
+                        <span className={textClass}>Total</span>
+                      </div>
+                      <div className="flex flex-col items-center gap-0.5 rounded-md bg-white/60 py-1.5 px-2">
+                        <span className={`font-bold text-base ${cs.failingAssets > 0 ? "text-red-600" : "text-foreground"}`}>{cs.failingAssets}</span>
+                        <span className={textClass}>Failing</span>
+                      </div>
+                      <div className="flex flex-col items-center gap-0.5 rounded-md bg-white/60 py-1.5 px-2">
+                        <span className={`font-bold text-base ${cs.overdueAssets > 0 ? "text-amber-600" : "text-foreground"}`}>{cs.overdueAssets}</span>
+                        <span className={textClass}>Overdue</span>
+                      </div>
+                    </div>
+                    {(isNonCompliant || isWarning) && (
+                      <p className={`text-[11px] mt-0.5 ${textClass} opacity-80`}>
+                        {isNonCompliant
+                          ? `${cs.failingAssets} asset test${cs.failingAssets !== 1 ? "s" : ""} have failed and require attention.`
+                          : `${cs.overdueAssets > 0 ? `${cs.overdueAssets} test${cs.overdueAssets !== 1 ? "s" : ""} are overdue.` : ""} ${cs.pendingAssets > 0 ? `${cs.pendingAssets} asset${cs.pendingAssets !== 1 ? "s" : ""} have no test record.` : ""}`.trim()}
+                      </p>
+                    )}
+                  </div>
+                );
+              })()}
+
               {/* Site details */}
               <div className="grid grid-cols-2 gap-4">
                 {[

@@ -7,6 +7,7 @@ import {
   getAssetTests,
   getNotifications,
   getReactiveJobs,
+  getAllSiteComplianceStatuses,
 } from "@/lib/store";
 import type {
   Site,
@@ -14,6 +15,7 @@ import type {
   AssetTest,
   Notification,
   ReactiveJob,
+  SiteComplianceStatus,
 } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -30,6 +32,9 @@ import {
   ChevronRight,
   Zap,
   HelpCircle,
+  ShieldCheck,
+  ShieldAlert,
+  ShieldX,
 } from "lucide-react";
 import Link from "next/link";
 import {
@@ -64,6 +69,7 @@ export default function DashboardPage() {
   const [tests, setTests] = useState<AssetTest[]>([]);
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [reactiveJobs, setReactiveJobs] = useState<ReactiveJob[]>([]);
+  const [complianceStatuses, setComplianceStatuses] = useState<SiteComplianceStatus[]>([]);
 
   useEffect(() => {
     setSites(getSites());
@@ -71,6 +77,7 @@ export default function DashboardPage() {
     setTests(getAssetTests());
     setNotifications(getNotifications());
     setReactiveJobs(getReactiveJobs());
+    setComplianceStatuses(getAllSiteComplianceStatuses());
   }, []);
 
   const activeSites = sites.filter((s) => s.status === "active").length;
@@ -105,6 +112,19 @@ export default function DashboardPage() {
   const unreadNotifications = notifications.filter((n) => !n.read).length;
   const openJobs = reactiveJobs.filter((j) => j.status === "open").length;
   const portalJobs = reactiveJobs.filter((j) => j.source === "portal").length;
+
+  // Property compliance summary
+  const compliantSites = complianceStatuses.filter((s) => s.level === "compliant").length;
+  const warningSites = complianceStatuses.filter((s) => s.level === "warning").length;
+  const nonCompliantSites = complianceStatuses.filter((s) => s.level === "non-compliant").length;
+  const nonCompliantList = complianceStatuses
+    .filter((s) => s.level === "non-compliant" || s.level === "warning")
+    .sort((a, b) => {
+      if (a.level === "non-compliant" && b.level !== "non-compliant") return -1;
+      if (b.level === "non-compliant" && a.level !== "non-compliant") return 1;
+      return b.failingAssets - a.failingAssets;
+    })
+    .slice(0, 5);
 
   // Combo bar chart: pass / fail / no-test per site (active sites only)
   const siteChartData = sites
@@ -398,6 +418,92 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
       )}
+
+      {/* Property Compliance Overview */}
+      <Card>
+        <CardHeader className="pb-2 flex flex-row items-center justify-between">
+          <CardTitle className="text-sm font-semibold flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-[var(--brand-purple)]" />
+            Property Compliance Overview
+            {nonCompliantSites > 0 && (
+              <Badge className="bg-red-600 text-white border-0 text-[10px] px-1.5">
+                {nonCompliantSites} non-compliant
+              </Badge>
+            )}
+            {nonCompliantSites === 0 && warningSites > 0 && (
+              <Badge className="bg-amber-500 text-white border-0 text-[10px] px-1.5">
+                {warningSites} warning
+              </Badge>
+            )}
+          </CardTitle>
+          <Link href="/sites">
+            <Button variant="ghost" size="sm" className="text-xs h-7 px-2 text-[var(--brand-purple)]">
+              All sites <ChevronRight className="w-3 h-3 ml-1" />
+            </Button>
+          </Link>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-3">
+          {/* Summary strip */}
+          <div className="grid grid-cols-3 gap-2">
+            <div className="flex flex-col items-center gap-0.5 rounded-lg border border-green-200 bg-green-50 py-2 px-3">
+              <ShieldCheck className="w-4 h-4 text-green-600" />
+              <span className="font-bold text-lg text-green-700">{compliantSites}</span>
+              <span className="text-[10px] text-green-600">Compliant</span>
+            </div>
+            <div className="flex flex-col items-center gap-0.5 rounded-lg border border-amber-200 bg-amber-50 py-2 px-3">
+              <ShieldAlert className="w-4 h-4 text-amber-600" />
+              <span className="font-bold text-lg text-amber-700">{warningSites}</span>
+              <span className="text-[10px] text-amber-600">Warning</span>
+            </div>
+            <div className="flex flex-col items-center gap-0.5 rounded-lg border border-red-200 bg-red-50 py-2 px-3">
+              <ShieldX className="w-4 h-4 text-red-600" />
+              <span className="font-bold text-lg text-red-700">{nonCompliantSites}</span>
+              <span className="text-[10px] text-red-600">Non-Compliant</span>
+            </div>
+          </div>
+          {/* List of sites needing attention */}
+          {nonCompliantList.length === 0 ? (
+            <div className="flex items-center gap-2 py-3 px-3 rounded-lg bg-green-50/50 border border-green-100">
+              <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0" />
+              <p className="text-xs font-medium text-green-800">All properties are fully compliant.</p>
+            </div>
+          ) : (
+            <div className="flex flex-col gap-1.5">
+              <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Properties Needing Attention</p>
+              {nonCompliantList.map((cs) => {
+                const site = sites.find((s) => s.id === cs.siteId);
+                if (!site) return null;
+                const isNonCompliant = cs.level === "non-compliant";
+                return (
+                  <Link href="/sites" key={cs.siteId}>
+                    <div className={`flex items-center gap-3 px-3 py-2 rounded-lg border transition-colors hover:opacity-80 ${isNonCompliant ? "border-red-200 bg-red-50/40" : "border-amber-200 bg-amber-50/40"}`}>
+                      {isNonCompliant
+                        ? <ShieldX className="w-4 h-4 text-red-500 shrink-0" />
+                        : <ShieldAlert className="w-4 h-4 text-amber-500 shrink-0" />
+                      }
+                      <div className="flex-1 min-w-0">
+                        <p className="text-xs font-medium truncate text-foreground">{site.name}</p>
+                        <p className="text-[10px] text-muted-foreground">
+                          {isNonCompliant
+                            ? `${cs.failingAssets} asset test${cs.failingAssets !== 1 ? "s" : ""} failed`
+                            : `${cs.overdueAssets > 0 ? `${cs.overdueAssets} overdue` : ""}${cs.overdueAssets > 0 && cs.pendingAssets > 0 ? ", " : ""}${cs.pendingAssets > 0 ? `${cs.pendingAssets} untested` : ""}`
+                          }
+                        </p>
+                      </div>
+                      <Badge
+                        variant="outline"
+                        className={`text-[10px] shrink-0 ${isNonCompliant ? "border-red-200 text-red-700 bg-red-50" : "border-amber-200 text-amber-700 bg-amber-50"}`}
+                      >
+                        {isNonCompliant ? "Non-Compliant" : "Warning"}
+                      </Badge>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+        </CardContent>
+      </Card>
 
       {/* Bottom row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">

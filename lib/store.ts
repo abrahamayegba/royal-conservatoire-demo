@@ -14,6 +14,7 @@ import type {
   SupplyChainCompany,
   Permit,
   PermitAttachment,
+  SiteComplianceStatus,
 } from "./types";
 import {
   DEMO_USERS,
@@ -46,7 +47,7 @@ const KEYS = {
   SEEDED: "es_seeded",
 };
 
-const SEED_VERSION = "v8"; // bump this to reseed all demo data
+const SEED_VERSION = "v9"; // bump this to reseed all demo data
 
 // ─── Seed ─────────────────────────────────────────────────────────────────────
 export function seedIfNeeded(): void {
@@ -486,6 +487,62 @@ export function closePermit(
   });
 
   return { permit: updatedPermit, worksRecord: wcRecord };
+}
+
+// ─── Compliance ───────────────────────────────────────────────────────────────
+
+/**
+ * Calculate compliance status for a single site.
+ * - "compliant"     → all assets have a passing most-recent test and none are overdue
+ * - "warning"       → some assets have no test record yet or tests are overdue but none are failing
+ * - "non-compliant" → at least one asset has lastTestResult === "fail"
+ * - "no-data"       → site has no assets at all
+ */
+export function getSiteComplianceStatus(siteId: string): SiteComplianceStatus {
+  const instances = getAssetInstances().filter((i) => i.siteId === siteId);
+  const totalAssets = instances.length;
+
+  if (totalAssets === 0) {
+    return { siteId, level: "no-data", totalAssets: 0, failingAssets: 0, overdueAssets: 0, pendingAssets: 0 };
+  }
+
+  const todayStr = new Date().toISOString().split("T")[0];
+
+  let failingAssets = 0;
+  let overdueAssets = 0;
+  let pendingAssets = 0;
+
+  for (const inst of instances) {
+    if (inst.lastTestResult === "fail") {
+      failingAssets++;
+    } else if (!inst.lastTestResult || inst.lastTestResult === "pending") {
+      pendingAssets++;
+      // Also flag as overdue if the nextTestDue has passed
+      if (inst.nextTestDue < todayStr) overdueAssets++;
+    } else if (inst.lastTestResult === "pass" && inst.nextTestDue < todayStr) {
+      // Passed at some point but now the next test interval has passed
+      overdueAssets++;
+    }
+  }
+
+  let level: SiteComplianceStatus["level"];
+  if (failingAssets > 0) {
+    level = "non-compliant";
+  } else if (overdueAssets > 0 || pendingAssets > 0) {
+    level = "warning";
+  } else {
+    level = "compliant";
+  }
+
+  return { siteId, level, totalAssets, failingAssets, overdueAssets, pendingAssets };
+}
+
+/**
+ * Returns compliance status for every site.
+ */
+export function getAllSiteComplianceStatuses(): SiteComplianceStatus[] {
+  const sites = getSites();
+  return sites.map((s) => getSiteComplianceStatus(s.id));
 }
 
 // Public contractor submission — no auth required
