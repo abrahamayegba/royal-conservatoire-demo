@@ -110,7 +110,11 @@ export default function SitesPage() {
   const [complianceMap, setComplianceMap] = useState<Record<string, SiteComplianceStatus>>({});
   const [search, setSearch] = useState("");
   const [regionFilter, setRegionFilter] = useState("all");
+  const [cityFilter, setCityFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [complianceFilter, setComplianceFilter] = useState("all");
+  const [page, setPage] = useState(1);
+  const PAGE_SIZE = 24;
   const [addOpen, setAddOpen] = useState(false);
   const [editSite, setEditSite] = useState<Site | null>(null);
   const [deleteSiteId, setDeleteSiteId] = useState<string | null>(null);
@@ -143,7 +147,8 @@ export default function SitesPage() {
     setComplianceMap(map);
   }
 
-  const regions = [...new Set(sites.map((s) => s.region))].sort();
+  const regions = [...new Set(sites.map((s) => s.region).filter(Boolean))].sort();
+  const cities = [...new Set(sites.map((s) => s.city).filter(Boolean))].sort();
 
   const filtered = sites.filter((s) => {
     const q = search.toLowerCase();
@@ -152,11 +157,25 @@ export default function SitesPage() {
       s.name.toLowerCase().includes(q) ||
       s.city.toLowerCase().includes(q) ||
       s.postcode.toLowerCase().includes(q) ||
-      s.primaryContact.toLowerCase().includes(q);
+      s.address.toLowerCase().includes(q) ||
+      (s.simproId ?? "").toLowerCase().includes(q);
     const matchRegion = regionFilter === "all" || s.region === regionFilter;
+    const matchCity = cityFilter === "all" || s.city === cityFilter;
     const matchStatus = statusFilter === "all" || s.status === statusFilter;
-    return matchSearch && matchRegion && matchStatus;
+    const cs = complianceMap[s.id];
+    const matchCompliance =
+      complianceFilter === "all" ||
+      (complianceFilter === "compliant" && cs?.level === "compliant") ||
+      (complianceFilter === "warning" && cs?.level === "warning") ||
+      (complianceFilter === "non-compliant" && cs?.level === "non-compliant") ||
+      (complianceFilter === "no-data" && (!cs || cs.level === "no-data"));
+    return matchSearch && matchRegion && matchCity && matchStatus && matchCompliance;
   });
+
+  const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+  const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
+  function resetPage() { setPage(1); }
 
   function handleCsvUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -199,7 +218,7 @@ export default function SitesPage() {
         <div>
           <h2 className="text-xl font-bold text-foreground">Sites</h2>
           <p className="text-sm text-muted-foreground">
-            {filtered.length} of {sites.length} sites
+            {filtered.length} of {sites.length} properties
           </p>
         </div>
         {isAdmin && (
@@ -222,43 +241,79 @@ export default function SitesPage() {
         )}
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-2">
-        <div className="relative flex-1 max-w-sm">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
-          <Input
-            placeholder="Search by name, city, postcode..."
-            className="pl-8 h-9 text-sm"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
+      {/* Filters */}
+      <div className="flex flex-col gap-2">
+        <div className="flex flex-col sm:flex-row gap-2">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
+            <Input
+              placeholder="Search name, address, postcode, SIMPRO ID..."
+              className="pl-8 h-9 text-sm"
+              value={search}
+              onChange={(e) => { setSearch(e.target.value); resetPage(); }}
+            />
+          </div>
+          {(search || regionFilter !== "all" || cityFilter !== "all" || statusFilter !== "all" || complianceFilter !== "all") && (
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-9 text-xs text-muted-foreground"
+              onClick={() => { setSearch(""); setRegionFilter("all"); setCityFilter("all"); setStatusFilter("all"); setComplianceFilter("all"); resetPage(); }}
+            >
+              <X className="w-3 h-3 mr-1" /> Clear filters
+            </Button>
+          )}
         </div>
-        <Select value={regionFilter} onValueChange={setRegionFilter}>
-          <SelectTrigger className="h-9 text-sm w-40">
-            <SelectValue placeholder="All Regions" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All Regions</SelectItem>
-            {regions.map((r) => (
-              <SelectItem key={r} value={r}>
-                {r}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <Select value={statusFilter} onValueChange={setStatusFilter}>
-          <SelectTrigger className="h-9 text-sm w-36">
-            <SelectValue placeholder="All Status" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All Status</SelectItem>
-            <SelectItem value="active">Active</SelectItem>
-            <SelectItem value="inactive">Inactive</SelectItem>
-          </SelectContent>
-        </Select>
+        <div className="flex flex-wrap gap-2">
+          <Select value={cityFilter} onValueChange={(v) => { setCityFilter(v); resetPage(); }}>
+            <SelectTrigger className="h-8 text-xs w-40">
+              <SelectValue placeholder="All Towns" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Towns</SelectItem>
+              {cities.map((c) => (
+                <SelectItem key={c} value={c}>{c}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Select value={regionFilter} onValueChange={(v) => { setRegionFilter(v); resetPage(); }}>
+            <SelectTrigger className="h-8 text-xs w-44">
+              <SelectValue placeholder="All Regions" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Regions</SelectItem>
+              {regions.map((r) => (
+                <SelectItem key={r} value={r}>{r}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Select value={complianceFilter} onValueChange={(v) => { setComplianceFilter(v); resetPage(); }}>
+            <SelectTrigger className="h-8 text-xs w-44">
+              <SelectValue placeholder="All Compliance" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Compliance</SelectItem>
+              <SelectItem value="compliant">Compliant</SelectItem>
+              <SelectItem value="warning">Warning</SelectItem>
+              <SelectItem value="non-compliant">Non-Compliant</SelectItem>
+              <SelectItem value="no-data">No Data</SelectItem>
+            </SelectContent>
+          </Select>
+          <Select value={statusFilter} onValueChange={(v) => { setStatusFilter(v); resetPage(); }}>
+            <SelectTrigger className="h-8 text-xs w-32">
+              <SelectValue placeholder="All Status" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Status</SelectItem>
+              <SelectItem value="active">Active</SelectItem>
+              <SelectItem value="inactive">Inactive</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-        {filtered.map((site) => {
+        {paginated.map((site) => {
           const siteAssets = instances.filter(
             (i) => i.siteId === site.id,
           ).length;
@@ -401,10 +456,54 @@ export default function SitesPage() {
         {filtered.length === 0 && (
           <div className="col-span-full flex flex-col items-center gap-3 py-12 text-muted-foreground">
             <Building2 className="w-10 h-10 opacity-30" />
-            <p className="text-sm">No sites found.</p>
+            <p className="text-sm">No properties match your filters.</p>
           </div>
         )}
       </div>
+
+      {/* Pagination */}
+      {totalPages > 1 && (
+        <div className="flex items-center justify-between text-sm text-muted-foreground border-t border-border/50 pt-4">
+          <span>
+            Showing {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, filtered.length)} of {filtered.length}
+          </span>
+          <div className="flex items-center gap-1">
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-8 px-3 text-xs"
+              disabled={page === 1}
+              onClick={() => setPage((p) => p - 1)}
+            >
+              Previous
+            </Button>
+            {Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
+              // Show first, last, current ± 1, and ellipsis
+              const p = i + 1;
+              return (
+                <Button
+                  key={p}
+                  variant={page === p ? "default" : "outline"}
+                  size="sm"
+                  className={`h-8 w-8 text-xs ${page === p ? "bg-[var(--brand-purple)] text-white" : ""}`}
+                  onClick={() => setPage(p)}
+                >
+                  {p}
+                </Button>
+              );
+            })}
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-8 px-3 text-xs"
+              disabled={page === totalPages}
+              onClick={() => setPage((p) => p + 1)}
+            >
+              Next
+            </Button>
+          </div>
+        </div>
+      )}
 
       {/* Site Detail */}
       <Dialog open={!!selectedSite} onOpenChange={() => setSelectedSite(null)}>

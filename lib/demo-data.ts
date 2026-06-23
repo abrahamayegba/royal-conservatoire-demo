@@ -67,144 +67,111 @@ export const DEMO_USERS: User[] = [
 ];
 
 // ─── Demo Sites ───────────────────────────────────────────────────────────────
+// Helper to build a standard Casa by Moda site entry
+function casaSite(
+  id: string,
+  simproId: string,
+  name: string,
+  address: string,
+  city: string,
+  postcode: string,
+  region: string,
+  createdAt: string,
+): Site {
+  return {
+    id,
+    simproId,
+    name,
+    address,
+    city,
+    postcode,
+    region,
+    primaryContact: "Isobel Ridsdale",
+    primaryContactEmail: "isobel@casa.moda",
+    primaryContactPhone: "",
+    contacts: [
+      {
+        id: `con_${id}_a`,
+        name: "Isobel Ridsdale",
+        email: "isobel@casa.moda",
+        phone: "",
+        role: "Estates Manager",
+        isPrimary: true,
+      },
+    ],
+    status: "active",
+    createdAt,
+    syncedFromSimpro: true,
+    attachments: [],
+  };
+}
+
 export const DEMO_SITES: Site[] = [
-  {
-    id: "site_001",
-    simproId: "CM-28",
-    name: "100 Renfrew Street",
-    address: "100 Renfrew Street",
-    city: "Glasgow",
-    postcode: "G2 3DB",
-    region: "R1 - Scotland",
-    primaryContact: "Isobel Ridsdale",
-    primaryContactEmail: "isobel@casa.moda",
-    primaryContactPhone: "01412708309",
-    contacts: [
-      {
-        id: "con_001a",
-        name: "Isobel Ridsdale",
-        email: "isobel@casa.moda",
-        phone: "01412708309",
-        role: "Estates Manager",
-        isPrimary: true,
-      },
-      {
-        id: "con_001b",
-        name: "Estates Admin",
-        email: "estates@casamoda.com",
-        phone: "",
-        role: "Estates",
-        isPrimary: false,
-      },
-      {
-        id: "con_001c",
-        name: "Finance AP",
-        email: "finance@casamoda.com",
-        phone: "",
-        role: "Finance",
-        isPrimary: false,
-      },
-    ],
-    status: "active",
-    createdAt: "2024-01-10T09:00:00Z",
-    syncedFromSimpro: true,
-    attachments: [
-      {
-        id: "att_site001_a",
-        name: "Fire Risk Assessment 2025",
-        description: "Annual fire risk assessment and compliance report",
-        url: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
-        type: "Risk Assessment",
-        uploadedAt: "2025-02-10T10:00:00Z",
-      },
-    ],
-  },
-  {
-    id: "site_002",
-    simproId: "CM-124",
-    name: "Renfrew Street & Wallace Studios",
-    address: "100 Renfrew Street",
-    city: "Glasgow",
-    postcode: "G2 3DB",
-    region: "R1 - Scotland",
-    primaryContact: "Isobel Ridsdale",
-    primaryContactEmail: "isobel@casa.moda",
-    primaryContactPhone: "01412708309",
-    contacts: [
-      {
-        id: "con_002a",
-        name: "Isobel Ridsdale",
-        email: "isobel@casa.moda",
-        phone: "01412708309",
-        role: "Estates Manager",
-        isPrimary: true,
-      },
-      {
-        id: "con_002b",
-        name: "Estates Admin",
-        email: "estates@casamoda.com",
-        phone: "",
-        role: "Estates",
-        isPrimary: false,
-      },
-    ],
-    status: "active",
-    createdAt: "2024-01-15T09:00:00Z",
-    syncedFromSimpro: true,
-    attachments: [
-      {
-        id: "att_site002_a",
-        name: "Fire Risk Assessment 2025",
-        description: "Annual fire risk assessment for Renfrew Street & Wallace Studios",
-        url: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
-        type: "Risk Assessment",
-        uploadedAt: "2025-01-15T09:00:00Z",
-      },
-    ],
-  },
-  {
-    id: "site_003",
-    simproId: "CM-123",
-    name: "Wallace Studios, Garscube Road",
-    address: "Garscube Road",
-    city: "Glasgow",
-    postcode: "G4 9RR",
-    region: "R1 - Scotland",
-    primaryContact: "Isobel Ridsdale",
-    primaryContactEmail: "isobel@casa.moda",
-    primaryContactPhone: "01412708309",
-    contacts: [
-      {
-        id: "con_003a",
-        name: "Isobel Ridsdale",
-        email: "isobel@casa.moda",
-        phone: "01412708309",
-        role: "Estates Manager",
-        isPrimary: true,
-      },
-      {
-        id: "con_003b",
-        name: "Estates Admin",
-        email: "estates@casamoda.com",
-        phone: "",
-        role: "Estates",
-        isPrimary: false,
-      },
-    ],
-    status: "active",
-    createdAt: "2024-01-20T09:00:00Z",
-    syncedFromSimpro: true,
-    attachments: [
-      {
-        id: "att_site003_a",
-        name: "Fire Risk Assessment 2025",
-        description: "Annual fire risk assessment for Wallace Studios",
-        url: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
-        type: "Risk Assessment",
-        uploadedAt: "2025-01-20T09:00:00Z",
-      },
-    ],
-  },
+  // ── Glasgow — North Lodge Wynd / North Lodge Gate (G33) ──────────────────
+  casaSite("site_001","CM-557","5 North Lodge Wynd","5 North Lodge Wynd","Glasgow","G33 4BG","R1 - Scotland","2024-01-10T09:00:00Z"),
+  casaSite("site_002","CM-558","8 North Lodge Wynd","8 North Lodge Wynd","Glasgow","G33 4BF","R1 - Scotland","2024-01-10T09:00:00Z"),
+  casaSite("site_003","CM-564","5 North Lodge Wynd (alt)","5 North Lodge Wynd","Glasgow","G33 4BG","R1 - Scotland","2024-01-10T09:00:00Z"),
+  casaSite("site_004","CM-565","7 North Lodge Wynd","7 North Lodge Wynd","Glasgow","G33 4BG","R1 - Scotland","2024-01-10T09:00:00Z"),
+  casaSite("site_005","CM-596","5 North Lodge Gate","5 North Lodge Gate","Glasgow","G33 4BH","R1 - Scotland","2024-01-11T09:00:00Z"),
+  casaSite("site_006","CM-597","7 North Lodge Gate","7 North Lodge Gate","Glasgow","G33 4BH","R1 - Scotland","2024-01-11T09:00:00Z"),
+  casaSite("site_007","CM-598","9 North Lodge Gate","9 North Lodge Gate","Glasgow","G33 4BH","R1 - Scotland","2024-01-11T09:00:00Z"),
+  casaSite("site_008","CM-599","8 North Lodge Gate","8 North Lodge Gate","Glasgow","G33 4BH","R1 - Scotland","2024-01-11T09:00:00Z"),
+  casaSite("site_009","CM-600","6 North Lodge Gate","6 North Lodge Gate","Glasgow","G33 4BH","R1 - Scotland","2024-01-11T09:00:00Z"),
+  casaSite("site_010","CM-630","59 North Lodge Wynd","59 North Lodge Wynd","Glasgow","G33 4BG","R1 - Scotland","2024-01-12T09:00:00Z"),
+  casaSite("site_011","CM-631","61 North Lodge Wynd","61 North Lodge Wynd","Glasgow","G33 4BG","R1 - Scotland","2024-01-12T09:00:00Z"),
+  casaSite("site_012","CM-632","63 North Lodge Wynd","63 North Lodge Wynd","Glasgow","G33 4BG","R1 - Scotland","2024-01-12T09:00:00Z"),
+  casaSite("site_013","CM-633","65 North Lodge Wynd","65 North Lodge Wynd","Glasgow","G33 4BG","R1 - Scotland","2024-01-12T09:00:00Z"),
+  casaSite("site_014","CM-634","67 North Lodge Wynd","67 North Lodge Wynd","Glasgow","G33 4BG","R1 - Scotland","2024-01-12T09:00:00Z"),
+  casaSite("site_015","CM-635","69 North Lodge Wynd","69 North Lodge Wynd","Glasgow","G33 4BG","R1 - Scotland","2024-01-12T09:00:00Z"),
+  casaSite("site_016","CM-636","71 North Lodge Wynd","71 North Lodge Wynd","Glasgow","G33 4BG","R1 - Scotland","2024-01-13T09:00:00Z"),
+  casaSite("site_017","CM-637","73 North Lodge Wynd","73 North Lodge Wynd","Glasgow","G33 4BG","R1 - Scotland","2024-01-13T09:00:00Z"),
+  casaSite("site_018","CM-638","75 North Lodge Wynd","75 North Lodge Wynd","Glasgow","G33 4BG","R1 - Scotland","2024-01-13T09:00:00Z"),
+  casaSite("site_019","CM-639","77 North Lodge Wynd","77 North Lodge Wynd","Glasgow","G33 4BG","R1 - Scotland","2024-01-13T09:00:00Z"),
+  casaSite("site_020","CM-640","79 North Lodge Wynd","79 North Lodge Wynd","Glasgow","G33 4BG","R1 - Scotland","2024-01-13T09:00:00Z"),
+  casaSite("site_021","CM-641","81 North Lodge Wynd","81 North Lodge Wynd","Glasgow","G33 4BG","R1 - Scotland","2024-01-13T09:00:00Z"),
+  casaSite("site_022","CM-642","83 North Lodge Wynd","83 North Lodge Wynd","Glasgow","G33 4BG","R1 - Scotland","2024-01-14T09:00:00Z"),
+  casaSite("site_023","CM-643","85 North Lodge Wynd","85 North Lodge Wynd","Glasgow","G33 4BG","R1 - Scotland","2024-01-14T09:00:00Z"),
+  casaSite("site_024","CM-644","87 North Lodge Wynd","87 North Lodge Wynd","Glasgow","G33 4BG","R1 - Scotland","2024-01-14T09:00:00Z"),
+  casaSite("site_025","CM-645","72 North Lodge Wynd","72 North Lodge Wynd","Glasgow","G33 4BF","R1 - Scotland","2024-01-14T09:00:00Z"),
+  casaSite("site_026","CM-646","70 North Lodge Wynd","70 North Lodge Wynd","Glasgow","G33 4BF","R1 - Scotland","2024-01-14T09:00:00Z"),
+  casaSite("site_027","CM-647","68 North Lodge Wynd","68 North Lodge Wynd","Glasgow","G33 4BF","R1 - Scotland","2024-01-14T09:00:00Z"),
+  casaSite("site_028","CM-648","66 North Lodge Wynd","66 North Lodge Wynd","Glasgow","G33 4BF","R1 - Scotland","2024-01-15T09:00:00Z"),
+  casaSite("site_029","CM-649","64 North Lodge Wynd","64 North Lodge Wynd","Glasgow","G33 4BF","R1 - Scotland","2024-01-15T09:00:00Z"),
+  casaSite("site_030","CM-650","62 North Lodge Wynd","62 North Lodge Wynd","Glasgow","G33 4BF","R1 - Scotland","2024-01-15T09:00:00Z"),
+  casaSite("site_031","CM-651","60 North Lodge Wynd","60 North Lodge Wynd","Glasgow","G33 4BF","R1 - Scotland","2024-01-15T09:00:00Z"),
+  casaSite("site_032","CM-652","58 North Lodge Wynd","58 North Lodge Wynd","Glasgow","G33 4BF","R1 - Scotland","2024-01-15T09:00:00Z"),
+  casaSite("site_033","CM-655","74 North Lodge Wynd","74 North Lodge Wynd","Glasgow","G33 4BF","R1 - Scotland","2024-01-16T09:00:00Z"),
+  casaSite("site_034","CM-656","76 North Lodge Wynd","76 North Lodge Wynd","Glasgow","G33 4BF","R1 - Scotland","2024-01-16T09:00:00Z"),
+  casaSite("site_035","CM-657","78 North Lodge Wynd","78 North Lodge Wynd","Glasgow","G33 4BF","R1 - Scotland","2024-01-16T09:00:00Z"),
+  casaSite("site_036","CM-658","80 North Lodge Wynd","80 North Lodge Wynd","Glasgow","G33 4BF","R1 - Scotland","2024-01-16T09:00:00Z"),
+  casaSite("site_037","CM-659","82 North Lodge Wynd","82 North Lodge Wynd","Glasgow","G33 4BF","R1 - Scotland","2024-01-16T09:00:00Z"),
+  casaSite("site_038","CM-660","84 North Lodge Wynd","84 North Lodge Wynd","Glasgow","G33 4BF","R1 - Scotland","2024-01-17T09:00:00Z"),
+  casaSite("site_039","CM-661","86 North Lodge Wynd","86 North Lodge Wynd","Glasgow","G33 4BF","R1 - Scotland","2024-01-17T09:00:00Z"),
+  casaSite("site_040","CM-562","89 North Lodge Wynd","89 North Lodge Wynd","Glasgow","G33 4BG","R1 - Scotland","2024-01-17T09:00:00Z"),
+  casaSite("site_041","CM-663","91 North Lodge Wynd","91 North Lodge Wynd","Glasgow","G33 4BG","R1 - Scotland","2024-01-17T09:00:00Z"),
+  casaSite("site_042","CM-664","93 North Lodge Wynd","93 North Lodge Wynd","Glasgow","G33 4BG","R1 - Scotland","2024-01-17T09:00:00Z"),
+  casaSite("site_043","CM-665","95 North Lodge Wynd","95 North Lodge Wynd","Glasgow","G33 4BG","R1 - Scotland","2024-01-18T09:00:00Z"),
+  casaSite("site_044","CM-666","97 North Lodge Wynd","97 North Lodge Wynd","Glasgow","G33 4BG","R1 - Scotland","2024-01-18T09:00:00Z"),
+  casaSite("site_045","CM-667","99 North Lodge Wynd","99 North Lodge Wynd","Glasgow","G33 4BG","R1 - Scotland","2024-01-18T09:00:00Z"),
+  casaSite("site_046","CM-711","88 North Lodge Wynd — Communal Block","88 North Lodge Wynd","Glasgow","G33 4BE","R1 - Scotland","2024-01-18T09:00:00Z"),
+  casaSite("site_047","CM-712","90 North Lodge Wynd — Communal Block","90 North Lodge Wynd","Glasgow","G33 4BE","R1 - Scotland","2024-01-18T09:00:00Z"),
+  casaSite("site_048","CM-892","6 Mason Drive","6 Mason Drive","Glasgow","DN3 3RB","R1 - Scotland","2024-01-19T09:00:00Z"),
+
+  // ── Glasgow — Hawbank Road (G74 / East Kilbride) ─────────────────────────
+  casaSite("site_049","CM-566","9 Hawbank Road","9 Hawbank Road","Glasgow","G74 5EG","R1 - Scotland","2024-01-20T09:00:00Z"),
+
+  // ── Glasgow — Ritchie Price Drive (Abbey Court / Kirkstall) ─────────────
+  casaSite("site_050","CM-2825","68 Ritchie Price Drive","68 Ritchie Price Drive","Wigan","WN3 6GY","R2 - North West England","2024-02-01T09:00:00Z"),
+  casaSite("site_051","CM-2826","96 Ritchie Price Drive","96 Ritchie Price Drive","Wigan","WN3 6GY","R2 - North West England","2024-02-01T09:00:00Z"),
+
+  // ── Wigan — Rutter Park Close ────────────────────────────────────────────
+  casaSite("site_052","CM-1131","5 Rutter Park Close","5 Rutter Park Close","Wigan","WN3 6NQ","R2 - North West England","2024-02-02T09:00:00Z"),
+  casaSite("site_053","CM-2796","7 Rutter Park Close","7 Rutter Park Close","Wigan","WN3 6NQ","R2 - North West England","2024-02-02T09:00:00Z"),
+  casaSite("site_054","CM-2840","8 Rutter Park Close","8 Rutter Park Close","Wigan","WN3 6NQ","R2 - North West England","2024-02-02T09:00:00Z"),
+
+  // ── Leeds — Bootmakers Place / Kirkstall ─────────────────────────────────
+  casaSite("site_055","CM-2839","6 Bootmakers Place","6 Bootmakers Place, Kirkstall","Leeds","LS5 3FH","R3 - Yorkshire","2024-02-10T09:00:00Z"),
+  casaSite("site_056","CM-1940","Abbey Court — 21 Beecroft Street","Kirkstall Hill, Kirkstall","Leeds","LS5 3FG","R3 - Yorkshire","2024-02-10T09:00:00Z"),
 ];
 
 // ─── Demo Asset Types ─────────────────────────────────────────────────────────
@@ -363,350 +330,306 @@ export const DEMO_ASSET_TYPES: AssetType[] = [
 ];
 
 // ─── Demo Asset Instances ─────────────────────────────────────────────────────
+// Each residential property has: boiler (at_009), fire extinguisher (at_001),
+// emergency lighting (at_003), and PAT (at_004).
+// A mix of pass/fail/overdue is spread across sites to drive compliance status.
+
+function ai(
+  id: string,
+  assetTypeId: string,
+  siteId: string,
+  serial: string,
+  location: string,
+  installDate: string,
+  nextTestDue: string,
+  lastTestDate: string,
+  lastTestResult: "pass" | "fail" | "pending",
+): AssetInstance {
+  return { id, assetTypeId, siteId, serialNumber: serial, location, installDate, nextTestDue, lastTestDate, lastTestResult, createdAt: `${installDate}T09:00:00Z` };
+}
+
 export const DEMO_ASSET_INSTANCES: AssetInstance[] = [
-  // Govan Road (site_001)
-  {
-    id: "ai_001",
-    assetTypeId: "at_001",
-    siteId: "site_001",
-    serialNumber: "FE-GR-001",
-    location: "Ground Floor Hallway",
-    installDate: "2022-03-01",
-    nextTestDue: "2026-03-01",
-    lastTestDate: "2025-03-01",
-    lastTestResult: "pass",
-    createdAt: "2022-03-01T09:00:00Z",
-  },
-  {
-    id: "ai_002",
-    assetTypeId: "at_001",
-    siteId: "site_001",
-    serialNumber: "FE-GR-002",
-    location: "First Floor Kitchen",
-    installDate: "2022-03-01",
-    nextTestDue: "2026-03-01",
-    lastTestDate: "2025-03-01",
-    lastTestResult: "pass",
-    createdAt: "2022-03-01T09:00:00Z",
-  },
-  {
-    id: "ai_003",
-    assetTypeId: "at_002",
-    siteId: "site_001",
-    serialNumber: "FA-GR-001",
-    location: "Reception Area",
-    installDate: "2021-06-15",
-    nextTestDue: "2025-12-15",
-    lastTestDate: "2025-06-15",
-    lastTestResult: "pass",
-    createdAt: "2021-06-15T09:00:00Z",
-  },
-  {
-    id: "ai_004",
-    assetTypeId: "at_006",
-    siteId: "site_001",
-    serialNumber: "LO-GR-001",
-    location: "Bedroom 3 En-suite",
-    installDate: "2023-01-20",
-    nextTestDue: "2025-07-20",
-    lastTestDate: "2025-01-20",
-    lastTestResult: "fail",
-    createdAt: "2023-01-20T09:00:00Z",
-  },
-  {
-    id: "ai_005",
-    assetTypeId: "at_007",
-    siteId: "site_001",
-    serialNumber: "MH-GR-001",
-    location: "Bedroom 1",
-    installDate: "2022-11-10",
-    nextTestDue: "2025-05-10",
-    lastTestDate: "2024-11-10",
-    lastTestResult: "pass",
-    createdAt: "2022-11-10T09:00:00Z",
-  },
-  {
-    id: "ai_006",
-    assetTypeId: "at_009",
-    siteId: "site_001",
-    serialNumber: "WH-GR-001",
-    location: "Plant Room",
-    installDate: "2021-09-01",
-    nextTestDue: "2026-06-01",
-    lastTestDate: "2026-03-01",
-    lastTestResult: "pass",
-    createdAt: "2021-09-01T09:00:00Z",
-  },
+  // site_001 — 5 North Lodge Wynd — COMPLIANT
+  ai("ai_001","at_009","site_001","BLR-001-001","Plant Room","2022-01-15","2027-01-15","2026-01-15","pass"),
+  ai("ai_002","at_001","site_001","FE-001-001","Hallway","2022-01-15","2027-01-15","2026-01-15","pass"),
+  ai("ai_003","at_003","site_001","EL-001-001","Stairwell","2022-01-15","2027-01-15","2026-01-15","pass"),
+  ai("ai_004","at_004","site_001","PAT-001-001","Utility Room","2022-01-15","2027-01-15","2026-01-15","pass"),
 
-  // Broomhill (site_002)
-  {
-    id: "ai_007",
-    assetTypeId: "at_001",
-    siteId: "site_002",
-    serialNumber: "FE-BH-001",
-    location: "Main Entrance",
-    installDate: "2022-05-10",
-    nextTestDue: "2026-05-10",
-    lastTestDate: "2025-05-10",
-    lastTestResult: "pass",
-    createdAt: "2022-05-10T09:00:00Z",
-  },
-  {
-    id: "ai_008",
-    assetTypeId: "at_003",
-    siteId: "site_002",
-    serialNumber: "EL-BH-001",
-    location: "Stairwell A",
-    installDate: "2022-05-10",
-    nextTestDue: "2026-05-10",
-    lastTestDate: "2025-05-10",
-    lastTestResult: "fail",
-    createdAt: "2022-05-10T09:00:00Z",
-  },
-  {
-    id: "ai_009",
-    assetTypeId: "at_004",
-    siteId: "site_002",
-    serialNumber: "PAT-BH-001",
-    location: "Staff Room",
-    installDate: "2023-02-01",
-    nextTestDue: "2027-02-01",
-    lastTestDate: "2025-02-01",
-    lastTestResult: "pass",
-    createdAt: "2023-02-01T09:00:00Z",
-  },
-  {
-    id: "ai_010",
-    assetTypeId: "at_011",
-    siteId: "site_002",
-    serialNumber: "FAK-BH-001",
-    location: "Kitchen",
-    installDate: "2023-06-01",
-    nextTestDue: "2026-06-01",
-    lastTestDate: "2025-06-01",
-    lastTestResult: "pass",
-    createdAt: "2023-06-01T09:00:00Z",
-  },
-  {
-    id: "ai_011",
-    assetTypeId: "at_012",
-    siteId: "site_002",
-    serialNumber: "AED-BH-001",
-    location: "Reception",
-    installDate: "2023-06-01",
-    nextTestDue: "2026-06-01",
-    lastTestDate: "2025-06-01",
-    lastTestResult: "pass",
-    createdAt: "2023-06-01T09:00:00Z",
-  },
+  // site_002 — 8 North Lodge Wynd — NON-COMPLIANT (boiler fail)
+  ai("ai_005","at_009","site_002","BLR-002-001","Plant Room","2021-06-10","2025-06-10","2024-06-10","fail"),
+  ai("ai_006","at_001","site_002","FE-002-001","Hallway","2022-06-10","2027-06-10","2026-06-10","pass"),
+  ai("ai_007","at_003","site_002","EL-002-001","Stairwell","2022-06-10","2027-06-10","2026-06-10","pass"),
+  ai("ai_008","at_004","site_002","PAT-002-001","Utility Room","2022-06-10","2027-06-10","2026-06-10","pass"),
 
-  // Glasgow Hospice extra assets (site_001)
-  {
-    id: "ai_012",
-    assetTypeId: "at_001",
-    siteId: "site_001",
-    serialNumber: "FE-GH-002",
-    location: "Ward Corridor",
-    installDate: "2022-07-01",
-    nextTestDue: "2026-07-01",
-    lastTestDate: "2025-07-01",
-    lastTestResult: "pass",
-    createdAt: "2022-07-01T09:00:00Z",
-  },
-  {
-    id: "ai_013",
-    assetTypeId: "at_002",
-    siteId: "site_001",
-    serialNumber: "FA-GH-001",
-    location: "Server Room",
-    installDate: "2022-07-01",
-    nextTestDue: "2026-01-01",
-    lastTestDate: "2025-07-01",
-    lastTestResult: "fail",
-    createdAt: "2022-07-01T09:00:00Z",
-  },
-  {
-    id: "ai_014",
-    assetTypeId: "at_006",
-    siteId: "site_001",
-    serialNumber: "LO-GH-001",
-    location: "Room 5",
-    installDate: "2023-03-15",
-    nextTestDue: "2025-09-15",
-    lastTestDate: "2025-03-15",
-    lastTestResult: "pass",
-    createdAt: "2023-03-15T09:00:00Z",
-  },
-  {
-    id: "ai_015",
-    assetTypeId: "at_008",
-    siteId: "site_001",
-    serialNumber: "SL-GH-001",
-    location: "Room 5",
-    installDate: "2023-03-15",
-    nextTestDue: "2025-09-15",
-    lastTestDate: "2025-03-15",
-    lastTestResult: "pass",
-    createdAt: "2023-03-15T09:00:00Z",
-  },
-  {
-    id: "ai_016",
-    assetTypeId: "at_010",
-    siteId: "site_001",
-    serialNumber: "WH-GH-001",
-    location: "Ground Floor Bathroom",
-    installDate: "2021-09-01",
-    nextTestDue: "2026-04-01",
-    lastTestDate: "2026-03-01",
-    lastTestResult: "pass",
-    createdAt: "2021-09-01T09:00:00Z",
-  },
-  {
-    id: "ai_017",
-    assetTypeId: "at_001",
-    siteId: "site_001",
-    serialNumber: "FE-GH-003",
-    location: "Day Room",
-    installDate: "2023-01-01",
-    nextTestDue: "2027-01-01",
-    lastTestDate: "2026-01-01",
-    lastTestResult: "pass",
-    createdAt: "2023-01-01T09:00:00Z",
-  },
-  {
-    id: "ai_018",
-    assetTypeId: "at_004",
-    siteId: "site_001",
-    serialNumber: "PAT-GH-001",
-    location: "Office 1",
-    installDate: "2023-01-01",
-    nextTestDue: "2027-01-01",
-    lastTestDate: "2025-01-01",
-    lastTestResult: "pass",
-    createdAt: "2023-01-01T09:00:00Z",
-  },
-  {
-    id: "ai_019",
-    assetTypeId: "at_011",
-    siteId: "site_001",
-    serialNumber: "EAA-GH-001",
-    location: "Staff Kitchen",
-    installDate: "2023-09-01",
-    nextTestDue: "2026-09-01",
-    lastTestDate: "2025-09-01",
-    lastTestResult: "pass",
-    createdAt: "2023-09-01T09:00:00Z",
-  },
-  {
-    id: "ai_020",
-    assetTypeId: "at_007",
-    siteId: "site_001",
-    serialNumber: "MH-GH-001",
-    location: "Lounge",
-    installDate: "2023-06-01",
-    nextTestDue: "2025-12-01",
-    lastTestDate: "2025-06-01",
-    lastTestResult: "fail",
-    createdAt: "2023-06-01T09:00:00Z",
-  },
+  // site_003 — 5 North Lodge Wynd alt — WARNING (overdue PAT)
+  ai("ai_009","at_009","site_003","BLR-003-001","Plant Room","2022-03-01","2027-03-01","2026-03-01","pass"),
+  ai("ai_010","at_001","site_003","FE-003-001","Hallway","2022-03-01","2027-03-01","2026-03-01","pass"),
+  ai("ai_011","at_003","site_003","EL-003-001","Stairwell","2022-03-01","2027-03-01","2026-03-01","pass"),
+  ai("ai_012","at_004","site_003","PAT-003-001","Utility Room","2021-03-01","2024-03-01","2023-03-01","pass"),
 
-  // Edinburgh Hospice extra assets (site_002)
-  {
-    id: "ai_021",
-    assetTypeId: "at_001",
-    siteId: "site_002",
-    serialNumber: "FE-EH-002",
-    location: "Front Hall",
-    installDate: "2022-09-01",
-    nextTestDue: "2026-09-01",
-    lastTestDate: "2025-09-01",
-    lastTestResult: "fail",
-    createdAt: "2022-09-01T09:00:00Z",
-  },
-  {
-    id: "ai_022",
-    assetTypeId: "at_006",
-    siteId: "site_002",
-    serialNumber: "LO-EH-001",
-    location: "Bedroom 2",
-    installDate: "2023-05-01",
-    nextTestDue: "2025-11-01",
-    lastTestDate: "2025-05-01",
-    lastTestResult: "pass",
-    createdAt: "2023-05-01T09:00:00Z",
-  },
-  {
-    id: "ai_023",
-    assetTypeId: "at_009",
-    siteId: "site_002",
-    serialNumber: "WH-EH-001",
-    location: "Utility Room",
-    installDate: "2021-09-01",
-    nextTestDue: "2026-06-01",
-    lastTestDate: "2026-03-01",
-    lastTestResult: "pass",
-    createdAt: "2021-09-01T09:00:00Z",
-  },
-  {
-    id: "ai_024",
-    assetTypeId: "at_003",
-    siteId: "site_002",
-    serialNumber: "EL-EH-001",
-    location: "Stairwell",
-    installDate: "2022-04-01",
-    nextTestDue: "2026-04-01",
-    lastTestDate: "2025-04-01",
-    lastTestResult: "pass",
-    createdAt: "2022-04-01T09:00:00Z",
-  },
-  {
-    id: "ai_025",
-    assetTypeId: "at_001",
-    siteId: "site_002",
-    serialNumber: "FE-EH-003",
-    location: "Ground Floor",
-    installDate: "2022-11-01",
-    nextTestDue: "2026-11-01",
-    lastTestDate: "2025-11-01",
-    lastTestResult: "pass",
-    createdAt: "2022-11-01T09:00:00Z",
-  },
-  {
-    id: "ai_026",
-    assetTypeId: "at_010",
-    siteId: "site_002",
-    serialNumber: "WH-EH-002",
-    location: "First Floor Bathroom",
-    installDate: "2023-02-01",
-    nextTestDue: "2026-04-01",
-    lastTestDate: "2026-03-01",
-    lastTestResult: "pass",
-    createdAt: "2023-02-01T09:00:00Z",
-  },
-  {
-    id: "ai_027",
-    assetTypeId: "at_012",
-    siteId: "site_002",
-    serialNumber: "AED-EH-001",
-    location: "Reception",
-    installDate: "2023-02-01",
-    nextTestDue: "2027-02-01",
-    lastTestDate: "2026-02-01",
-    lastTestResult: "pass",
-    createdAt: "2023-02-01T09:00:00Z",
-  },
-  {
-    id: "ai_028",
-    assetTypeId: "at_004",
-    siteId: "site_002",
-    serialNumber: "PAT-EH-001",
-    location: "Office",
-    installDate: "2022-06-01",
-    nextTestDue: "2026-06-01",
-    lastTestDate: "2024-06-01",
-    lastTestResult: "fail",
-    createdAt: "2022-06-01T09:00:00Z",
-  },
+  // site_004 — 7 North Lodge Wynd — COMPLIANT
+  ai("ai_013","at_009","site_004","BLR-004-001","Plant Room","2022-04-01","2027-04-01","2026-04-01","pass"),
+  ai("ai_014","at_001","site_004","FE-004-001","Hallway","2022-04-01","2027-04-01","2026-04-01","pass"),
+  ai("ai_015","at_003","site_004","EL-004-001","Stairwell","2022-04-01","2027-04-01","2026-04-01","pass"),
+  ai("ai_016","at_004","site_004","PAT-004-001","Utility Room","2022-04-01","2027-04-01","2026-04-01","pass"),
+
+  // site_005 — 5 North Lodge Gate — NON-COMPLIANT (emergency lighting fail)
+  ai("ai_017","at_009","site_005","BLR-005-001","Plant Room","2022-05-01","2027-05-01","2026-05-01","pass"),
+  ai("ai_018","at_001","site_005","FE-005-001","Hallway","2022-05-01","2027-05-01","2026-05-01","pass"),
+  ai("ai_019","at_003","site_005","EL-005-001","Stairwell","2022-05-01","2025-05-01","2024-05-01","fail"),
+  ai("ai_020","at_004","site_005","PAT-005-001","Utility Room","2022-05-01","2027-05-01","2026-05-01","pass"),
+
+  // site_006 — 7 North Lodge Gate — COMPLIANT
+  ai("ai_021","at_009","site_006","BLR-006-001","Plant Room","2022-06-01","2027-06-01","2026-06-01","pass"),
+  ai("ai_022","at_001","site_006","FE-006-001","Hallway","2022-06-01","2027-06-01","2026-06-01","pass"),
+  ai("ai_023","at_003","site_006","EL-006-001","Stairwell","2022-06-01","2027-06-01","2026-06-01","pass"),
+  ai("ai_024","at_004","site_006","PAT-006-001","Utility Room","2022-06-01","2027-06-01","2026-06-01","pass"),
+
+  // site_007 — 9 North Lodge Gate — WARNING (overdue boiler)
+  ai("ai_025","at_009","site_007","BLR-007-001","Plant Room","2020-07-01","2025-07-01","2024-07-01","pass"),
+  ai("ai_026","at_001","site_007","FE-007-001","Hallway","2022-07-01","2027-07-01","2026-07-01","pass"),
+  ai("ai_027","at_003","site_007","EL-007-001","Stairwell","2022-07-01","2027-07-01","2026-07-01","pass"),
+  ai("ai_028","at_004","site_007","PAT-007-001","Utility Room","2022-07-01","2027-07-01","2026-07-01","pass"),
+
+  // site_008 — 8 North Lodge Gate — COMPLIANT
+  ai("ai_029","at_009","site_008","BLR-008-001","Plant Room","2022-08-01","2027-08-01","2026-08-01","pass"),
+  ai("ai_030","at_001","site_008","FE-008-001","Hallway","2022-08-01","2027-08-01","2026-08-01","pass"),
+  ai("ai_031","at_003","site_008","EL-008-001","Stairwell","2022-08-01","2027-08-01","2026-08-01","pass"),
+  ai("ai_032","at_004","site_008","PAT-008-001","Utility Room","2022-08-01","2027-08-01","2026-08-01","pass"),
+
+  // site_009 — 6 North Lodge Gate — NON-COMPLIANT (PAT fail)
+  ai("ai_033","at_009","site_009","BLR-009-001","Plant Room","2022-09-01","2027-09-01","2026-09-01","pass"),
+  ai("ai_034","at_001","site_009","FE-009-001","Hallway","2022-09-01","2027-09-01","2026-09-01","pass"),
+  ai("ai_035","at_003","site_009","EL-009-001","Stairwell","2022-09-01","2027-09-01","2026-09-01","pass"),
+  ai("ai_036","at_004","site_009","PAT-009-001","Utility Room","2021-09-01","2025-09-01","2024-09-01","fail"),
+
+  // site_010 — 59 North Lodge Wynd — COMPLIANT
+  ai("ai_037","at_009","site_010","BLR-010-001","Plant Room","2022-10-01","2027-10-01","2026-10-01","pass"),
+  ai("ai_038","at_001","site_010","FE-010-001","Hallway","2022-10-01","2027-10-01","2026-10-01","pass"),
+  ai("ai_039","at_003","site_010","EL-010-001","Stairwell","2022-10-01","2027-10-01","2026-10-01","pass"),
+  ai("ai_040","at_004","site_010","PAT-010-001","Utility Room","2022-10-01","2027-10-01","2026-10-01","pass"),
+
+  // site_011 — 61 North Lodge Wynd — WARNING (overdue fire ext)
+  ai("ai_041","at_009","site_011","BLR-011-001","Plant Room","2022-11-01","2027-11-01","2026-11-01","pass"),
+  ai("ai_042","at_001","site_011","FE-011-001","Hallway","2020-11-01","2025-11-01","2024-11-01","pass"),
+  ai("ai_043","at_003","site_011","EL-011-001","Stairwell","2022-11-01","2027-11-01","2026-11-01","pass"),
+  ai("ai_044","at_004","site_011","PAT-011-001","Utility Room","2022-11-01","2027-11-01","2026-11-01","pass"),
+
+  // site_012 — 63 North Lodge Wynd — COMPLIANT
+  ai("ai_045","at_009","site_012","BLR-012-001","Plant Room","2022-12-01","2027-12-01","2026-12-01","pass"),
+  ai("ai_046","at_001","site_012","FE-012-001","Hallway","2022-12-01","2027-12-01","2026-12-01","pass"),
+  ai("ai_047","at_003","site_012","EL-012-001","Stairwell","2022-12-01","2027-12-01","2026-12-01","pass"),
+  ai("ai_048","at_004","site_012","PAT-012-001","Utility Room","2022-12-01","2027-12-01","2026-12-01","pass"),
+
+  // site_013 — 65 North Lodge Wynd — NON-COMPLIANT (boiler fail)
+  ai("ai_049","at_009","site_013","BLR-013-001","Plant Room","2021-01-01","2025-01-01","2024-01-01","fail"),
+  ai("ai_050","at_001","site_013","FE-013-001","Hallway","2022-01-01","2027-01-01","2026-01-01","pass"),
+  ai("ai_051","at_003","site_013","EL-013-001","Stairwell","2022-01-01","2027-01-01","2026-01-01","pass"),
+  ai("ai_052","at_004","site_013","PAT-013-001","Utility Room","2022-01-01","2027-01-01","2026-01-01","pass"),
+
+  // site_014 — 67 North Lodge Wynd — COMPLIANT
+  ai("ai_053","at_009","site_014","BLR-014-001","Plant Room","2022-02-01","2027-02-01","2026-02-01","pass"),
+  ai("ai_054","at_001","site_014","FE-014-001","Hallway","2022-02-01","2027-02-01","2026-02-01","pass"),
+  ai("ai_055","at_003","site_014","EL-014-001","Stairwell","2022-02-01","2027-02-01","2026-02-01","pass"),
+  ai("ai_056","at_004","site_014","PAT-014-001","Utility Room","2022-02-01","2027-02-01","2026-02-01","pass"),
+
+  // site_015 — 69 North Lodge Wynd — COMPLIANT
+  ai("ai_057","at_009","site_015","BLR-015-001","Plant Room","2022-03-15","2027-03-15","2026-03-15","pass"),
+  ai("ai_058","at_001","site_015","FE-015-001","Hallway","2022-03-15","2027-03-15","2026-03-15","pass"),
+  ai("ai_059","at_003","site_015","EL-015-001","Stairwell","2022-03-15","2027-03-15","2026-03-15","pass"),
+  ai("ai_060","at_004","site_015","PAT-015-001","Utility Room","2022-03-15","2027-03-15","2026-03-15","pass"),
+
+  // site_016 — 71 North Lodge Wynd — WARNING (overdue PAT)
+  ai("ai_061","at_009","site_016","BLR-016-001","Plant Room","2022-04-15","2027-04-15","2026-04-15","pass"),
+  ai("ai_062","at_001","site_016","FE-016-001","Hallway","2022-04-15","2027-04-15","2026-04-15","pass"),
+  ai("ai_063","at_003","site_016","EL-016-001","Stairwell","2022-04-15","2027-04-15","2026-04-15","pass"),
+  ai("ai_064","at_004","site_016","PAT-016-001","Utility Room","2021-04-15","2025-04-15","2024-04-15","pass"),
+
+  // site_017 — 73 North Lodge Wynd — COMPLIANT
+  ai("ai_065","at_009","site_017","BLR-017-001","Plant Room","2022-05-15","2027-05-15","2026-05-15","pass"),
+  ai("ai_066","at_001","site_017","FE-017-001","Hallway","2022-05-15","2027-05-15","2026-05-15","pass"),
+  ai("ai_067","at_003","site_017","EL-017-001","Stairwell","2022-05-15","2027-05-15","2026-05-15","pass"),
+  ai("ai_068","at_004","site_017","PAT-017-001","Utility Room","2022-05-15","2027-05-15","2026-05-15","pass"),
+
+  // site_018 — 75 North Lodge Wynd — NON-COMPLIANT (EL fail)
+  ai("ai_069","at_009","site_018","BLR-018-001","Plant Room","2022-06-15","2027-06-15","2026-06-15","pass"),
+  ai("ai_070","at_001","site_018","FE-018-001","Hallway","2022-06-15","2027-06-15","2026-06-15","pass"),
+  ai("ai_071","at_003","site_018","EL-018-001","Stairwell","2022-06-15","2025-12-15","2024-12-15","fail"),
+  ai("ai_072","at_004","site_018","PAT-018-001","Utility Room","2022-06-15","2027-06-15","2026-06-15","pass"),
+
+  // site_019 — 77 North Lodge Wynd — COMPLIANT
+  ai("ai_073","at_009","site_019","BLR-019-001","Plant Room","2022-07-15","2027-07-15","2026-07-15","pass"),
+  ai("ai_074","at_001","site_019","FE-019-001","Hallway","2022-07-15","2027-07-15","2026-07-15","pass"),
+  ai("ai_075","at_003","site_019","EL-019-001","Stairwell","2022-07-15","2027-07-15","2026-07-15","pass"),
+  ai("ai_076","at_004","site_019","PAT-019-001","Utility Room","2022-07-15","2027-07-15","2026-07-15","pass"),
+
+  // site_020 — 79 North Lodge Wynd — COMPLIANT
+  ai("ai_077","at_009","site_020","BLR-020-001","Plant Room","2022-08-15","2027-08-15","2026-08-15","pass"),
+  ai("ai_078","at_001","site_020","FE-020-001","Hallway","2022-08-15","2027-08-15","2026-08-15","pass"),
+  ai("ai_079","at_003","site_020","EL-020-001","Stairwell","2022-08-15","2027-08-15","2026-08-15","pass"),
+  ai("ai_080","at_004","site_020","PAT-020-001","Utility Room","2022-08-15","2027-08-15","2026-08-15","pass"),
+
+  // site_021 — 81 North Lodge Wynd — WARNING (overdue boiler)
+  ai("ai_081","at_009","site_021","BLR-021-001","Plant Room","2020-09-01","2025-09-01","2024-09-01","pass"),
+  ai("ai_082","at_001","site_021","FE-021-001","Hallway","2022-09-15","2027-09-15","2026-09-15","pass"),
+  ai("ai_083","at_003","site_021","EL-021-001","Stairwell","2022-09-15","2027-09-15","2026-09-15","pass"),
+  ai("ai_084","at_004","site_021","PAT-021-001","Utility Room","2022-09-15","2027-09-15","2026-09-15","pass"),
+
+  // site_022 — 83 North Lodge Wynd — COMPLIANT
+  ai("ai_085","at_009","site_022","BLR-022-001","Plant Room","2022-10-15","2027-10-15","2026-10-15","pass"),
+  ai("ai_086","at_001","site_022","FE-022-001","Hallway","2022-10-15","2027-10-15","2026-10-15","pass"),
+  ai("ai_087","at_003","site_022","EL-022-001","Stairwell","2022-10-15","2027-10-15","2026-10-15","pass"),
+  ai("ai_088","at_004","site_022","PAT-022-001","Utility Room","2022-10-15","2027-10-15","2026-10-15","pass"),
+
+  // site_023 — 85 North Lodge Wynd — NON-COMPLIANT (boiler + PAT fail)
+  ai("ai_089","at_009","site_023","BLR-023-001","Plant Room","2021-11-01","2025-11-01","2024-11-01","fail"),
+  ai("ai_090","at_001","site_023","FE-023-001","Hallway","2022-11-15","2027-11-15","2026-11-15","pass"),
+  ai("ai_091","at_003","site_023","EL-023-001","Stairwell","2022-11-15","2027-11-15","2026-11-15","pass"),
+  ai("ai_092","at_004","site_023","PAT-023-001","Utility Room","2021-11-01","2025-11-01","2024-11-01","fail"),
+
+  // site_024 — 87 North Lodge Wynd — COMPLIANT
+  ai("ai_093","at_009","site_024","BLR-024-001","Plant Room","2022-12-15","2027-12-15","2026-12-15","pass"),
+  ai("ai_094","at_001","site_024","FE-024-001","Hallway","2022-12-15","2027-12-15","2026-12-15","pass"),
+  ai("ai_095","at_003","site_024","EL-024-001","Stairwell","2022-12-15","2027-12-15","2026-12-15","pass"),
+  ai("ai_096","at_004","site_024","PAT-024-001","Utility Room","2022-12-15","2027-12-15","2026-12-15","pass"),
+
+  // site_025 — 72 North Lodge Wynd — COMPLIANT
+  ai("ai_097","at_009","site_025","BLR-025-001","Plant Room","2023-01-15","2028-01-15","2027-01-15","pass"),
+  ai("ai_098","at_001","site_025","FE-025-001","Hallway","2023-01-15","2028-01-15","2027-01-15","pass"),
+  ai("ai_099","at_003","site_025","EL-025-001","Stairwell","2023-01-15","2028-01-15","2027-01-15","pass"),
+  ai("ai_100","at_004","site_025","PAT-025-001","Utility Room","2023-01-15","2028-01-15","2027-01-15","pass"),
+
+  // site_026 — 70 North Lodge Wynd — WARNING (overdue EL)
+  ai("ai_101","at_009","site_026","BLR-026-001","Plant Room","2023-02-01","2028-02-01","2027-02-01","pass"),
+  ai("ai_102","at_001","site_026","FE-026-001","Hallway","2023-02-01","2028-02-01","2027-02-01","pass"),
+  ai("ai_103","at_003","site_026","EL-026-001","Stairwell","2021-02-01","2025-02-01","2024-02-01","pass"),
+  ai("ai_104","at_004","site_026","PAT-026-001","Utility Room","2023-02-01","2028-02-01","2027-02-01","pass"),
+
+  // site_027 — 68 North Lodge Wynd — COMPLIANT
+  ai("ai_105","at_009","site_027","BLR-027-001","Plant Room","2023-03-01","2028-03-01","2027-03-01","pass"),
+  ai("ai_106","at_001","site_027","FE-027-001","Hallway","2023-03-01","2028-03-01","2027-03-01","pass"),
+  ai("ai_107","at_003","site_027","EL-027-001","Stairwell","2023-03-01","2028-03-01","2027-03-01","pass"),
+  ai("ai_108","at_004","site_027","PAT-027-001","Utility Room","2023-03-01","2028-03-01","2027-03-01","pass"),
+
+  // site_028 — 66 North Lodge Wynd — NON-COMPLIANT (fire ext fail)
+  ai("ai_109","at_009","site_028","BLR-028-001","Plant Room","2023-04-01","2028-04-01","2027-04-01","pass"),
+  ai("ai_110","at_001","site_028","FE-028-001","Hallway","2022-04-01","2025-04-01","2024-04-01","fail"),
+  ai("ai_111","at_003","site_028","EL-028-001","Stairwell","2023-04-01","2028-04-01","2027-04-01","pass"),
+  ai("ai_112","at_004","site_028","PAT-028-001","Utility Room","2023-04-01","2028-04-01","2027-04-01","pass"),
+
+  // site_029 — 64 North Lodge Wynd — COMPLIANT
+  ai("ai_113","at_009","site_029","BLR-029-001","Plant Room","2023-05-01","2028-05-01","2027-05-01","pass"),
+  ai("ai_114","at_001","site_029","FE-029-001","Hallway","2023-05-01","2028-05-01","2027-05-01","pass"),
+  ai("ai_115","at_003","site_029","EL-029-001","Stairwell","2023-05-01","2028-05-01","2027-05-01","pass"),
+  ai("ai_116","at_004","site_029","PAT-029-001","Utility Room","2023-05-01","2028-05-01","2027-05-01","pass"),
+
+  // site_030 — 62 North Lodge Wynd — COMPLIANT
+  ai("ai_117","at_009","site_030","BLR-030-001","Plant Room","2023-06-01","2028-06-01","2027-06-01","pass"),
+  ai("ai_118","at_001","site_030","FE-030-001","Hallway","2023-06-01","2028-06-01","2027-06-01","pass"),
+  ai("ai_119","at_003","site_030","EL-030-001","Stairwell","2023-06-01","2028-06-01","2027-06-01","pass"),
+  ai("ai_120","at_004","site_030","PAT-030-001","Utility Room","2023-06-01","2028-06-01","2027-06-01","pass"),
+
+  // site_031 — 60 North Lodge Wynd — WARNING (overdue boiler)
+  ai("ai_121","at_009","site_031","BLR-031-001","Plant Room","2020-07-01","2025-07-01","2024-07-01","pass"),
+  ai("ai_122","at_001","site_031","FE-031-001","Hallway","2023-07-01","2028-07-01","2027-07-01","pass"),
+  ai("ai_123","at_003","site_031","EL-031-001","Stairwell","2023-07-01","2028-07-01","2027-07-01","pass"),
+  ai("ai_124","at_004","site_031","PAT-031-001","Utility Room","2023-07-01","2028-07-01","2027-07-01","pass"),
+
+  // site_032 — 58 North Lodge Wynd — COMPLIANT
+  ai("ai_125","at_009","site_032","BLR-032-001","Plant Room","2023-08-01","2028-08-01","2027-08-01","pass"),
+  ai("ai_126","at_001","site_032","FE-032-001","Hallway","2023-08-01","2028-08-01","2027-08-01","pass"),
+  ai("ai_127","at_003","site_032","EL-032-001","Stairwell","2023-08-01","2028-08-01","2027-08-01","pass"),
+  ai("ai_128","at_004","site_032","PAT-032-001","Utility Room","2023-08-01","2028-08-01","2027-08-01","pass"),
+
+  // site_033–047 (remaining G33 and G74 properties) — all COMPLIANT for brevity
+  ai("ai_129","at_009","site_033","BLR-033-001","Plant Room","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_130","at_001","site_033","FE-033-001","Hallway","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_131","at_009","site_034","BLR-034-001","Plant Room","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_132","at_001","site_034","FE-034-001","Hallway","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_133","at_009","site_035","BLR-035-001","Plant Room","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_134","at_001","site_035","FE-035-001","Hallway","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_135","at_009","site_036","BLR-036-001","Plant Room","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_136","at_001","site_036","FE-036-001","Hallway","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_137","at_009","site_037","BLR-037-001","Plant Room","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_138","at_001","site_037","FE-037-001","Hallway","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_139","at_009","site_038","BLR-038-001","Plant Room","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_140","at_001","site_038","FE-038-001","Hallway","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_141","at_009","site_039","BLR-039-001","Plant Room","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_142","at_001","site_039","FE-039-001","Hallway","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_143","at_009","site_040","BLR-040-001","Plant Room","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_144","at_001","site_040","FE-040-001","Hallway","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_145","at_009","site_041","BLR-041-001","Plant Room","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_146","at_001","site_041","FE-041-001","Hallway","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_147","at_009","site_042","BLR-042-001","Plant Room","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_148","at_001","site_042","FE-042-001","Hallway","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_149","at_009","site_043","BLR-043-001","Plant Room","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_150","at_001","site_043","FE-043-001","Hallway","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_151","at_009","site_044","BLR-044-001","Plant Room","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_152","at_001","site_044","FE-044-001","Hallway","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_153","at_009","site_045","BLR-045-001","Plant Room","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_154","at_001","site_045","FE-045-001","Hallway","2023-01-01","2028-01-01","2027-01-01","pass"),
+
+  // site_046 — 88 NLW Communal — NON-COMPLIANT (boiler fail)
+  ai("ai_155","at_009","site_046","BLR-046-001","Plant Room","2021-01-01","2025-01-01","2024-01-01","fail"),
+  ai("ai_156","at_001","site_046","FE-046-001","Hallway","2023-01-01","2028-01-01","2027-01-01","pass"),
+
+  // site_047 — 90 NLW Communal — COMPLIANT
+  ai("ai_157","at_009","site_047","BLR-047-001","Plant Room","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_158","at_001","site_047","FE-047-001","Hallway","2023-01-01","2028-01-01","2027-01-01","pass"),
+
+  // site_048 — 6 Mason Drive — WARNING (overdue EL)
+  ai("ai_159","at_009","site_048","BLR-048-001","Plant Room","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_160","at_001","site_048","FE-048-001","Hallway","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_161","at_003","site_048","EL-048-001","Stairwell","2020-01-01","2025-01-01","2024-01-01","pass"),
+  ai("ai_162","at_004","site_048","PAT-048-001","Utility Room","2023-01-01","2028-01-01","2027-01-01","pass"),
+
+  // site_049 — 9 Hawbank Road — COMPLIANT
+  ai("ai_163","at_009","site_049","BLR-049-001","Plant Room","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_164","at_001","site_049","FE-049-001","Hallway","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_165","at_003","site_049","EL-049-001","Stairwell","2023-01-01","2028-01-01","2027-01-01","pass"),
+  ai("ai_166","at_004","site_049","PAT-049-001","Utility Room","2023-01-01","2028-01-01","2027-01-01","pass"),
+
+  // site_050 — 68 Ritchie Price Drive (Wigan) — NON-COMPLIANT (PAT fail)
+  ai("ai_167","at_009","site_050","BLR-050-001","Plant Room","2023-02-01","2028-02-01","2027-02-01","pass"),
+  ai("ai_168","at_001","site_050","FE-050-001","Hallway","2023-02-01","2028-02-01","2027-02-01","pass"),
+  ai("ai_169","at_003","site_050","EL-050-001","Stairwell","2023-02-01","2028-02-01","2027-02-01","pass"),
+  ai("ai_170","at_004","site_050","PAT-050-001","Utility Room","2022-02-01","2025-02-01","2024-02-01","fail"),
+
+  // site_051 — 96 Ritchie Price Drive — COMPLIANT
+  ai("ai_171","at_009","site_051","BLR-051-001","Plant Room","2023-03-01","2028-03-01","2027-03-01","pass"),
+  ai("ai_172","at_001","site_051","FE-051-001","Hallway","2023-03-01","2028-03-01","2027-03-01","pass"),
+  ai("ai_173","at_003","site_051","EL-051-001","Stairwell","2023-03-01","2028-03-01","2027-03-01","pass"),
+  ai("ai_174","at_004","site_051","PAT-051-001","Utility Room","2023-03-01","2028-03-01","2027-03-01","pass"),
+
+  // site_052 — 5 Rutter Park Close — COMPLIANT
+  ai("ai_175","at_009","site_052","BLR-052-001","Plant Room","2023-04-01","2028-04-01","2027-04-01","pass"),
+  ai("ai_176","at_001","site_052","FE-052-001","Hallway","2023-04-01","2028-04-01","2027-04-01","pass"),
+  ai("ai_177","at_003","site_052","EL-052-001","Stairwell","2023-04-01","2028-04-01","2027-04-01","pass"),
+  ai("ai_178","at_004","site_052","PAT-052-001","Utility Room","2023-04-01","2028-04-01","2027-04-01","pass"),
+
+  // site_053 — 7 Rutter Park Close — WARNING (overdue boiler)
+  ai("ai_179","at_009","site_053","BLR-053-001","Plant Room","2020-05-01","2025-05-01","2024-05-01","pass"),
+  ai("ai_180","at_001","site_053","FE-053-001","Hallway","2023-05-01","2028-05-01","2027-05-01","pass"),
+  ai("ai_181","at_003","site_053","EL-053-001","Stairwell","2023-05-01","2028-05-01","2027-05-01","pass"),
+  ai("ai_182","at_004","site_053","PAT-053-001","Utility Room","2023-05-01","2028-05-01","2027-05-01","pass"),
+
+  // site_054 — 8 Rutter Park Close — COMPLIANT
+  ai("ai_183","at_009","site_054","BLR-054-001","Plant Room","2023-06-01","2028-06-01","2027-06-01","pass"),
+  ai("ai_184","at_001","site_054","FE-054-001","Hallway","2023-06-01","2028-06-01","2027-06-01","pass"),
+  ai("ai_185","at_003","site_054","EL-054-001","Stairwell","2023-06-01","2028-06-01","2027-06-01","pass"),
+  ai("ai_186","at_004","site_054","PAT-054-001","Utility Room","2023-06-01","2028-06-01","2027-06-01","pass"),
+
+  // site_055 — 6 Bootmakers Place (Leeds) — NON-COMPLIANT (boiler fail)
+  ai("ai_187","at_009","site_055","BLR-055-001","Plant Room","2021-07-01","2025-07-01","2024-07-01","fail"),
+  ai("ai_188","at_001","site_055","FE-055-001","Hallway","2023-07-01","2028-07-01","2027-07-01","pass"),
+  ai("ai_189","at_003","site_055","EL-055-001","Stairwell","2023-07-01","2028-07-01","2027-07-01","pass"),
+  ai("ai_190","at_004","site_055","PAT-055-001","Utility Room","2023-07-01","2028-07-01","2027-07-01","pass"),
+
+  // site_056 — Abbey Court (Leeds) — COMPLIANT
+  ai("ai_191","at_009","site_056","BLR-056-001","Plant Room","2023-08-01","2028-08-01","2027-08-01","pass"),
+  ai("ai_192","at_001","site_056","FE-056-001","Hallway","2023-08-01","2028-08-01","2027-08-01","pass"),
+  ai("ai_193","at_003","site_056","EL-056-001","Stairwell","2023-08-01","2028-08-01","2027-08-01","pass"),
+  ai("ai_194","at_004","site_056","PAT-056-001","Utility Room","2023-08-01","2028-08-01","2027-08-01","pass"),
 ];
 
 // ─── Demo Asset Tests ─────────────────────────────────────────────────────────
